@@ -1736,19 +1736,74 @@
       border-bottom: none;
     }
 
-    .boundary-note {
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: var(--mn-bg-elev);
-      border: 1px dashed var(--mn-border);
-      font-size: 15px;
-      color: var(--mn-text-muted);
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+    .budget-logic-wrap {
+      margin-top: 22px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: var(--mn-surface);
+      border: 1px solid var(--mn-border-subtle);
     }
 
-    .boundary-note strong { color: var(--mn-text); }
+    .budget-logic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .logic-card {
+      background: var(--mn-bg-elev);
+      border: 1px solid var(--mn-border-subtle);
+      border-radius: 14px;
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .logic-card:hover {
+      border-color: var(--mn-copper);
+      transform: translateY(-2px);
+    }
+
+    .logic-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--mn-copper-soft);
+      color: var(--mn-copper-bright);
+      border: 1px solid var(--mn-border);
+    }
+
+    .logic-pill.green {
+      background: var(--mn-emerald-soft);
+      color: var(--mn-emerald);
+      border-color: rgba(16, 217, 149, 0.28);
+    }
+
+    .logic-card h4 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--mn-text);
+      line-height: 1.35;
+    }
+
+    .logic-card p {
+      font-size: 14.5px;
+      color: var(--mn-text-muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1080px) {
+      .budget-logic-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .budget-logic-grid { grid-template-columns: 1fr; }
+    }
 
     /* =====================================================================
        VISUAL EVIDENCE CARDS & LIGHTBOX MODAL (REAL SCREENSHOTS + EN/ZH)
@@ -2621,21 +2676,21 @@
     <div class="container">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-num">03 / THREE-TIER BUDGET MODEL</div>
-          <h2 class="sec-title">三版营销与运营预算（$3M / $5M / $10M）</h2>
+          <div class="sec-num">03 / THREE-TIER MARKETING BUDGET</div>
+          <h2 class="sec-title">三版营销预算规划（$3M / $5M / $10M）</h2>
         </div>
       </div>
 
       <div class="tier-bar-wrap reveal">
         <div class="tier-tabs" id="tierTabs" role="tablist">
           <button class="tier-tab active" data-tier="3m" type="button">
-            稳健核心版 · $3M <span class="tier-pct mono">20.0%</span>
+            稳健核心版 · $3M <span class="tier-pct mono">19.35%</span>
           </button>
           <button class="tier-tab" data-tier="5m" type="button">
-            规模破圈版 · $5M <span class="tier-pct mono">22.5%</span>
+            规模破圈版 · $5M <span class="tier-pct mono">21.05%</span>
           </button>
           <button class="tier-tab" data-tier="10m" type="button">
-            现象级旗舰版 · $10M <span class="tier-pct mono">25.0%</span>
+            现象级旗舰版 · $10M <span class="tier-pct mono">24.70%</span>
           </button>
           <button class="tier-tab" data-tier="compare" type="button">
             三版全景对比表
@@ -2647,24 +2702,24 @@
       <div id="tierDashboard" class="reveal">
         <div class="budget-kpis">
           <div class="b-kpi">
-            <div class="b-kpi-label">营销与运营总预算</div>
-            <div class="b-kpi-num accent mono" id="kpiBudget">$600,000</div>
-            <div class="b-kpi-foot" id="kpiRatioText">占 $3,000,000 目标的 20.0%（综合 ROAS 5.0x）</div>
+            <div class="b-kpi-label">营销费用总预算</div>
+            <div class="b-kpi-num accent mono" id="kpiBudget">$580,500</div>
+            <div class="b-kpi-foot" id="kpiRatioText">占 $3,000,000 目标的 19.35%（营销 ROAS 5.2x）</div>
           </div>
           <div class="b-kpi">
-            <div class="b-kpi-label">蓄水期目标 Leads（邮箱）</div>
-            <div class="b-kpi-num mono" id="kpiLeads">35K–50K</div>
-            <div class="b-kpi-foot" id="kpiAudience">核心客群：电子工程师 / 创客 / 小微硬件团队</div>
+            <div class="b-kpi-label">广告核心占比（预热 + 上线）</div>
+            <div class="b-kpi-num mono" id="kpiLeads">$450,000</div>
+            <div class="b-kpi-foot" id="kpiAudience">占 GMV 15.0% · 占营销总盘 77.5%</div>
           </div>
           <div class="b-kpi">
-            <div class="b-kpi-label">付费 VIP 定金锁客目标</div>
-            <div class="b-kpi-num green mono" id="kpiVip">1,200–1,800 人</div>
-            <div class="b-kpi-foot">按 $39–$50 可退定金锁首日爆发基本盘</div>
+            <div class="b-kpi-label">KOL 合作预算（恒定 3.0%）</div>
+            <div class="b-kpi-num green mono" id="kpiVip">$90,000</div>
+            <div class="b-kpi-foot" id="kpiVipFoot">样机置换为主（常规 10–15 支实测）</div>
           </div>
           <div class="b-kpi">
-            <div class="b-kpi-label">KOL 寄测样机（上限 30 台 · 支持轮转）</div>
-            <div class="b-kpi-num mono" id="kpiUnits">10–15 台</div>
-            <div class="b-kpi-foot" id="kpiAov">预估客单价（含配件）：$1,500–$2,000</div>
+            <div class="b-kpi-label">社群 · 新闻稿 · 工具与裂变</div>
+            <div class="b-kpi-num mono" id="kpiUnits">$40,500</div>
+            <div class="b-kpi-foot" id="kpiAov">占 GMV 1.35% · 占总盘 7.0%（规模摊薄）</div>
           </div>
         </div>
 
@@ -2672,7 +2727,7 @@
           <!-- Donut Chart + Structural Shift -->
           <div class="donut-card">
             <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 16px; font-weight: 700;">预算模块占比结构</span>
+              <span style="font-size: 16px; font-weight: 700;">营销预算占比结构</span>
               <span class="mono" style="font-size: 13.5px; color: var(--mn-text-dim);" id="donutTierTag">TIER · $3M</span>
             </div>
 
@@ -2683,25 +2738,25 @@
               </svg>
               <div class="donut-center">
                 <span class="donut-center-label">营销总预算</span>
-                <span class="donut-center-val mono" id="donutTotal">$600K</span>
-                <span class="donut-center-pct mono" id="donutPct">占 GMV 20.0%</span>
+                <span class="donut-center-val mono" id="donutTotal">$580.5K</span>
+                <span class="donut-center-pct mono" id="donutPct">占 GMV 19.35%</span>
               </div>
             </div>
 
             <div class="structure-shift">
               <div class="shift-title">
-                <span>固定基建 vs. 流量放量结构迁移</span>
-                <span class="mono" id="shiftRatioLabel" style="color: var(--mn-copper-bright);">14% / 56%</span>
+                <span>付费扩量 vs. 配套声量结构迁移</span>
+                <span class="mono" id="shiftRatioLabel" style="color: var(--mn-copper-bright);">77.5% / 7.0%</span>
               </div>
-              <div class="stacked-bar" title="前置固定基建 vs 声量背书/运营 vs 流量放量">
-                <div class="stacked-seg" id="segFixed" style="background: #38BDF8; width: 14%;"></div>
-                <div class="stacked-seg" id="segMid" style="background: #A78BFA; width: 30%;"></div>
-                <div class="stacked-seg" id="segGrowth" style="background: linear-gradient(90deg, var(--mn-copper), var(--mn-emerald)); width: 56%;"></div>
+              <div class="stacked-bar" title="预热+上线广告 vs KOL 合作 vs 社群/新闻稿/工具/抽奖">
+                <div class="stacked-seg" id="segGrowth" style="background: linear-gradient(90deg, var(--mn-copper), var(--mn-emerald)); width: 77.5%;"></div>
+                <div class="stacked-seg" id="segMid" style="background: #A78BFA; width: 15.5%;"></div>
+                <div class="stacked-seg" id="segFixed" style="background: #38BDF8; width: 7.0%;"></div>
               </div>
               <div class="shift-legend">
-                <span><strong style="color:#38BDF8;">●</strong> 调研+制作 <span class="mono" id="lblFixed">14%</span></span>
-                <span><strong style="color:#A78BFA;">●</strong> KOL+运营 <span class="mono" id="lblMid">30%</span></span>
-                <span><strong style="color:var(--mn-emerald);">●</strong> 蓄水+放量 <span class="mono" id="lblGrowth">56%</span></span>
+                <span><strong style="color:var(--mn-emerald);">●</strong> 广告扩量 <span class="mono" id="lblGrowth">77.5%</span></span>
+                <span><strong style="color:#A78BFA;">●</strong> KOL 合作 <span class="mono" id="lblMid">15.5%</span></span>
+                <span><strong style="color:#38BDF8;">●</strong> 社群/PR/配套 <span class="mono" id="lblFixed">7.0%</span></span>
               </div>
             </div>
           </div>
@@ -2709,7 +2764,7 @@
           <!-- Detailed Module Breakdown -->
           <div class="breakdown-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-              <h3 style="font-size: 18px; font-weight: 800;" id="breakdownTitle">稳健核心版（$3M）· 六大模块预算拆解</h3>
+              <h3 style="font-size: 18px; font-weight: 800;" id="breakdownTitle">稳健核心版（$3M）· 七项营销预算拆解</h3>
               <span style="font-size: 14px; color: var(--mn-text-dim);">悬停行可联动高亮左侧环形图</span>
             </div>
             <div class="breakdown-list" id="breakdownList"></div>
@@ -2722,23 +2777,42 @@
         <table class="cmp-table">
           <thead>
             <tr>
-              <th>预算模块</th>
-              <th>核心覆盖工作</th>
-              <th class="num">$3M 版 (20.0%)</th>
-              <th class="num">$5M 版 (22.5%)</th>
-              <th class="num">$10M 版 (25.0%)</th>
+              <th>营销模块</th>
+              <th>核心覆盖动作</th>
+              <th class="num">$3M 版 (19.35%)</th>
+              <th class="num">$5M 版 (21.05%)</th>
+              <th class="num">$10M 版 (24.70%)</th>
             </tr>
           </thead>
           <tbody id="compareTbody"></tbody>
         </table>
       </div>
 
-      <div class="boundary-note reveal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--mn-copper-bright); flex-shrink: 0;">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 16v-4M12 8h.01"></path>
-        </svg>
-        <div><strong>口径不含：</strong>KS 平台与支付费（8–10%） · 寄测样机与物流关税 · 大货履约售后</div>
+      <!-- 4-Point Budget Allocation Logic -->
+      <div class="budget-logic-wrap reveal">
+        <div class="workflow-title mono" style="margin-bottom:14px;">预算分配核心逻辑 · ALLOCATION LOGIC</div>
+        <div class="budget-logic-grid">
+          <div class="logic-card">
+            <span class="logic-pill mono">19.35% → 24.70%</span>
+            <h4>增量全部投向付费破圈</h4>
+            <p>$3M 深耕工程师核心盘；冲刺 $5M/$10M 需跨圈层扩量，广告总占比由 77.5% 阶梯抬升至 85.0%。</p>
+          </div>
+          <div class="logic-card">
+            <span class="logic-pill green mono">预热 7–10% + 上线 8–11%</span>
+            <h4>先蓄水爆发，后持续收割</h4>
+            <p>预热锁邮箱与定金冲前 48H 热榜；上线始终高 1% 承接再营销与新客放量，稳住全周期转化。</p>
+          </div>
+          <div class="logic-card">
+            <span class="logic-pill mono">KOL 恒定 3.0%</span>
+            <h4>样机置换守住信任底线</h4>
+            <p>高客单硬核设备强依赖实测背书；常规 10–15 支测评以置换为主，付费大号前置经项目方确认。</p>
+          </div>
+          <div class="logic-card">
+            <span class="logic-pill green mono">配套 1.35% → 0.70%</span>
+            <h4>PR 与社群规模效应摊薄</h4>
+            <p>众筹社群 $30K 触及核心池封顶；新闻稿 $10M 档加码多语系覆盖，工具抽奖轻量化配置。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2842,7 +2916,7 @@
         MadSpace 迈思创新 · 专为点漾科技 MakerNode 定制海外众筹提案
       </div>
       <div class="mono" style="font-size: 13.5px;">
-        CONFIDENTIAL CLIENT PROPOSAL · $3M (20%) / $5M (22.5%) / $10M (25%)
+        CONFIDENTIAL CLIENT PROPOSAL · $3M (19.35%) / $5M (21.05%) / $10M (24.70%)
       </div>
     </div>
   </footer>
@@ -2979,30 +3053,33 @@
     ];
 
     const MODULE_COLORS = [
-      "#38BDF8", // 调研策略
-      "#60A5FA", // 视觉视频
-      "#E8B154", // 预热蓄水
-      "#A78BFA", // KOL & PR
-      "#10D995", // 上线放量
-      "#94A3B8"  // 全案运营与储备
+      "#E8B154", // 预热广告
+      "#10D995", // 上线广告
+      "#A78BFA", // KOL 合作
+      "#38BDF8", // 众筹社群营销
+      "#60A5FA", // 媒体新闻稿
+      "#94A3B8", // 其他营销工具
+      "#F59E0B"  // 抽奖奖品
     ];
 
     const MODULE_DESCS = [
-      "工程师访谈 · Smoke Test · 定价与 SKU 策略",
-      "TVC · 一镜到底实测片 · AI CAM 动画 · KS 详情页",
-      "Meta/Reddit 预热 · $39–$50 VIP 定金 · Discord 社群",
-      "硬核 YouTube KOL 真机测 · 科技 PR · CES 展会",
-      "45天转化扩量 · 再营销 · Kickbooster 联盟 · Late Pledge",
-      "全案代运营 · PledgeManager · 跨时区客服 · 机动储备"
+      "收集预热邮箱 · 配合定金锁折扣 · 引爆上线前 48H 订单与站内流量",
+      "上线期直接引流至众筹页 · 再营销承接与破圈购买转化",
+      "样机置换为主（常规 10–15 支实测）· 付费合作前置经项目方确认",
+      "委托垂直众筹社群（如 Backermany 等）官网露出及 Newsletter 直投",
+      "北美/欧洲多媒通稿（英语区 $2K/篇 · $10M 档加码多语系覆盖）",
+      "EDM 邮件工具 · 落地页建站工具 · Perk 配置等营销 SaaS 费用",
+      "预热期及上线期社群裂变抽奖奖品 · 按项目节奏灵活协商"
     ];
 
     const MODULE_NAMES = [
-      "1. 海外市场调研与众筹策略",
-      "2. 视觉、视频与页面制作",
-      "3. 预热期用户蓄水与社群",
-      "4. KOL 真机实测、PR 与展会",
-      "5. 上线期广告放量与联盟推广",
-      "6. 全案运营、系统与机动储备"
+      "1. 预热广告",
+      "2. 上线广告",
+      "3. KOL 合作",
+      "4. 众筹社群营销",
+      "5. 媒体新闻稿",
+      "6. 其他营销工具",
+      "7. 抽奖奖品"
     ];
 
     const BUDGET_TIERS = {
@@ -3010,75 +3087,81 @@
         label: "稳健核心版（$3M）",
         tag: "TIER · $3M",
         gmv: 3000000,
-        ratio: 20.0,
-        total: 600000,
-        totalShort: "$600K",
-        roas: "5.0x",
-        leads: "35K–50K",
-        vip: "1,200–1,800 人",
-        units: "10–15 台",
-        aov: "预估客单价（含配件）：$1,500–$2,000",
-        audience: "核心客群：电子工程师 / 创客 / 小微硬件团队",
-        fixedPct: 14,
-        midPct: 30,
-        growthPct: 56,
+        ratio: 19.35,
+        total: 580500,
+        totalShort: "$580.5K",
+        roas: "5.2x",
+        leads: "$450,000",
+        audience: "占 GMV 15.0% · 占营销总盘 77.5%",
+        vip: "$90,000",
+        vipFoot: "样机置换为主（常规 10–15 支实测）",
+        units: "$40,500",
+        aov: "占 GMV 1.35% · 占总盘 7.0%（规模摊薄）",
+        fixedPct: 7.0,
+        midPct: 15.5,
+        growthPct: 77.5,
         items: [
-          { usd: 30000, gmvPct: "1.00%", budPct: 5.0 },
-          { usd: 54000, gmvPct: "1.80%", budPct: 9.0 },
-          { usd: 156000, gmvPct: "5.20%", budPct: 26.0 },
-          { usd: 108000, gmvPct: "3.60%", budPct: 18.0 },
-          { usd: 180000, gmvPct: "6.00%", budPct: 30.0 },
-          { usd: 72000, gmvPct: "2.40%", budPct: 12.0 }
+          { usd: 210000, gmvPct: "7.0%", budPct: 36.18 },
+          { usd: 240000, gmvPct: "8.0%", budPct: 41.34 },
+          { usd: 90000, gmvPct: "3.0%", budPct: 15.50 },
+          { usd: 21000, gmvPct: "0.7%", budPct: 3.62 },
+          { usd: 15000, gmvPct: "0.5%", budPct: 2.58 },
+          { usd: 3000, gmvPct: "0.1%", budPct: 0.52 },
+          { usd: 1500, gmvPct: "0.05%", budPct: 0.26 }
         ]
       },
       "5m": {
         label: "规模破圈版（$5M）",
         tag: "TIER · $5M",
         gmv: 5000000,
-        ratio: 22.5,
-        total: 1125000,
-        totalShort: "$1.125M",
-        roas: "4.4x",
-        leads: "70K–95K",
-        vip: "2,500–3,500 人",
-        units: "18–25 台",
-        aov: "预估客单价（含配件）：$1,600–$2,200 · 含轮转借测",
-        audience: "核心客群：工程师 + 硬件工作室 + 高校/科研实验室",
-        fixedPct: 12,
-        midPct: 28,
-        growthPct: 60,
+        ratio: 21.05,
+        total: 1052500,
+        totalShort: "$1.05M",
+        roas: "4.8x",
+        leads: "$850,000",
+        audience: "占 GMV 17.0% · 占营销总盘 80.8%",
+        vip: "$150,000",
+        vipFoot: "样机置换 + 头部垂类大号加码（≤30 台轮转）",
+        units: "$52,500",
+        aov: "占 GMV 1.05% · 占总盘 5.0%（社群 $30K 封顶）",
+        fixedPct: 5.0,
+        midPct: 14.2,
+        growthPct: 80.8,
         items: [
-          { usd: 45000, gmvPct: "0.90%", budPct: 4.0 },
-          { usd: 90000, gmvPct: "1.80%", budPct: 8.0 },
-          { usd: 315000, gmvPct: "6.30%", budPct: 28.0 },
-          { usd: 202500, gmvPct: "4.05%", budPct: 18.0 },
-          { usd: 360000, gmvPct: "7.20%", budPct: 32.0 },
-          { usd: 112500, gmvPct: "2.25%", budPct: 10.0 }
+          { usd: 400000, gmvPct: "8.0%", budPct: 38.00 },
+          { usd: 450000, gmvPct: "9.0%", budPct: 42.76 },
+          { usd: 150000, gmvPct: "3.0%", budPct: 14.25 },
+          { usd: 30000, gmvPct: "0.6%", budPct: 2.85 },
+          { usd: 15000, gmvPct: "0.3%", budPct: 1.43 },
+          { usd: 5000, gmvPct: "0.1%", budPct: 0.48 },
+          { usd: 2500, gmvPct: "0.05%", budPct: 0.24 }
         ]
       },
       "10m": {
         label: "现象级旗舰版（$10M）",
         tag: "TIER · $10M",
         gmv: 10000000,
-        ratio: 25.0,
-        total: 2500000,
-        totalShort: "$2.50M",
+        ratio: 24.70,
+        total: 2470000,
+        totalShort: "$2.47M",
         roas: "4.0x",
-        leads: "160K–220K",
-        vip: "6,000–8,000 人",
-        units: "25–30 台 (封顶)",
-        aov: "预估客单价 $1.6K–$2.2K · 欧美巡回轮转覆盖 50+ KOL",
-        audience: "全球广义创客 + 专业研发团队 + 教育/B2B 批量",
-        fixedPct: 9,
-        midPct: 26,
-        growthPct: 65,
+        leads: "$2,100,000",
+        audience: "占 GMV 21.0% · 占营销总盘 85.0%",
+        vip: "$300,000",
+        vipFoot: "欧美轮转实测 + 顶流硬核频道联推（≤30 台封顶）",
+        units: "$70,000",
+        aov: "占 GMV 0.70% · 占总盘 2.8%（多语系 PR 加码）",
+        fixedPct: 2.8,
+        midPct: 12.2,
+        growthPct: 85.0,
         items: [
-          { usd: 75000, gmvPct: "0.75%", budPct: 3.0 },
-          { usd: 150000, gmvPct: "1.50%", budPct: 6.0 },
-          { usd: 750000, gmvPct: "7.50%", budPct: 30.0 },
-          { usd: 425000, gmvPct: "4.25%", budPct: 17.0 },
-          { usd: 875000, gmvPct: "8.75%", budPct: 35.0 },
-          { usd: 225000, gmvPct: "2.25%", budPct: 9.0 }
+          { usd: 1000000, gmvPct: "10.0%", budPct: 40.49 },
+          { usd: 1100000, gmvPct: "11.0%", budPct: 44.53 },
+          { usd: 300000, gmvPct: "3.0%", budPct: 12.15 },
+          { usd: 30000, gmvPct: "0.3%", budPct: 1.21 },
+          { usd: 30000, gmvPct: "0.3%", budPct: 1.21 },
+          { usd: 5000, gmvPct: "0.05%", budPct: 0.20 },
+          { usd: 5000, gmvPct: "0.05%", budPct: 0.20 }
         ]
       }
     };
@@ -3179,7 +3262,7 @@
     /* =====================================================================
        3. INTERACTIVE 3-TIER BUDGET PLANNER + ANIMATED SVG DONUT & COUNTERS
        ===================================================================== */
-    let currentBudgetVal = 600000;
+    let currentBudgetVal = 580500;
     const donutG = document.getElementById("donutSegments");
     const breakdownList = document.getElementById("breakdownList");
     const CIRCUMFERENCE = 2 * Math.PI * 76; // r = 76 -> ~477.52
@@ -3215,38 +3298,41 @@
       currentBudgetVal = d.total;
 
       document.getElementById("kpiRatioText").textContent =
-        `占 ${fmtUSD(d.gmv)} 目标的 ${d.ratio.toFixed(1)}%（综合 ROAS ${d.roas}）`;
+        `占 ${fmtUSD(d.gmv)} 目标的 ${d.ratio.toFixed(2)}%（营销 ROAS ${d.roas}）`;
       document.getElementById("kpiLeads").textContent = d.leads;
       document.getElementById("kpiAudience").textContent = d.audience;
       document.getElementById("kpiVip").textContent = d.vip;
+      const vipFootEl = document.getElementById("kpiVipFoot");
+      if (vipFootEl) vipFootEl.textContent = d.vipFoot;
       document.getElementById("kpiUnits").textContent = d.units;
       document.getElementById("kpiAov").textContent = d.aov;
       document.getElementById("donutTierTag").textContent = d.tag;
       document.getElementById("donutTotal").textContent = d.totalShort;
-      document.getElementById("donutPct").textContent = `占 GMV ${d.ratio.toFixed(1)}%`;
-      document.getElementById("breakdownTitle").textContent = `${d.label} · 六大模块预算拆解`;
+      document.getElementById("donutPct").textContent = `占 GMV ${d.ratio.toFixed(2)}%`;
+      document.getElementById("breakdownTitle").textContent = `${d.label} · 七项营销预算拆解`;
 
       // Structure shift stacked bar
-      document.getElementById("shiftRatioLabel").textContent = `${d.fixedPct}% / ${d.growthPct}%`;
+      document.getElementById("shiftRatioLabel").textContent = `${d.growthPct.toFixed(1)}% / ${d.fixedPct.toFixed(1)}%`;
       document.getElementById("segFixed").style.width = d.fixedPct + "%";
       document.getElementById("segMid").style.width = d.midPct + "%";
       document.getElementById("segGrowth").style.width = d.growthPct + "%";
-      document.getElementById("lblFixed").textContent = d.fixedPct + "%";
-      document.getElementById("lblMid").textContent = d.midPct + "%";
-      document.getElementById("lblGrowth").textContent = d.growthPct + "%";
+      document.getElementById("lblFixed").textContent = d.fixedPct.toFixed(1) + "%";
+      document.getElementById("lblMid").textContent = d.midPct.toFixed(1) + "%";
+      document.getElementById("lblGrowth").textContent = d.growthPct.toFixed(1) + "%";
 
       // SVG Donut
       donutG.innerHTML = "";
       let offset = 0;
       d.items.forEach((item, idx) => {
         const len = (item.budPct / 100) * CIRCUMFERENCE;
+        const gap = len > 4 ? 1.5 : 0.4;
         const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         circle.setAttribute("cx", "100");
         circle.setAttribute("cy", "100");
         circle.setAttribute("r", "76");
         circle.setAttribute("class", "donut-seg");
         circle.setAttribute("stroke", MODULE_COLORS[idx]);
-        circle.setAttribute("stroke-dasharray", `${Math.max(0, len - 2)} ${CIRCUMFERENCE}`);
+        circle.setAttribute("stroke-dasharray", `${Math.max(1.2, len - gap)} ${CIRCUMFERENCE}`);
         circle.setAttribute("stroke-dashoffset", `${-offset}`);
         circle.dataset.idx = idx;
         circle.addEventListener("mouseenter", () => highlightModule(idx));
@@ -3261,6 +3347,7 @@
         const row = document.createElement("div");
         row.className = "b-row";
         row.dataset.idx = idx;
+        const barW = Math.max(2.5, Math.min(100, item.budPct * 2.1));
         row.innerHTML = `
           <div class="b-row-top">
             <div class="b-row-name">
@@ -3269,11 +3356,11 @@
             </div>
             <div class="b-row-nums mono">
               <span class="b-row-usd">${fmtUSD(item.usd)}</span>
-              <span class="b-row-meta">GMV ${item.gmvPct} · 预算 ${item.budPct.toFixed(0)}%</span>
+              <span class="b-row-meta">GMV ${item.gmvPct} · 占营销 ${item.budPct.toFixed(1)}%</span>
             </div>
           </div>
           <div class="b-row-bar">
-            <div class="b-row-fill" style="width:0%; background:${MODULE_COLORS[idx]};" data-w="${item.budPct * 2.5}%"></div>
+            <div class="b-row-fill" style="width:0%; background:${MODULE_COLORS[idx]};" data-w="${barW}%"></div>
           </div>
           <div class="b-row-desc">${MODULE_DESCS[idx]}</div>
         `;
@@ -3308,20 +3395,20 @@
       tr.innerHTML = `
         <td><strong>${name}</strong></td>
         <td style="color:var(--mn-text-muted); font-size:14.5px;">${MODULE_DESCS[i]}</td>
-        <td class="num mono"><strong>${fmtUSD(m3.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">${m3.gmvPct} / ${m3.budPct}%</span></td>
-        <td class="num mono"><strong>${fmtUSD(m5.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">${m5.gmvPct} / ${m5.budPct}%</span></td>
-        <td class="num mono"><strong>${fmtUSD(m10.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">${m10.gmvPct} / ${m10.budPct}%</span></td>
+        <td class="num mono"><strong>${fmtUSD(m3.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">GMV ${m3.gmvPct} / 预算 ${m3.budPct.toFixed(1)}%</span></td>
+        <td class="num mono"><strong>${fmtUSD(m5.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">GMV ${m5.gmvPct} / 预算 ${m5.budPct.toFixed(1)}%</span></td>
+        <td class="num mono"><strong>${fmtUSD(m10.usd)}</strong><br/><span style="font-size:13px;color:var(--mn-text-dim);">GMV ${m10.gmvPct} / 预算 ${m10.budPct.toFixed(1)}%</span></td>
       `;
       compareTbody.appendChild(tr);
     });
     const totalTr = document.createElement("tr");
     totalTr.className = "total-row";
     totalTr.innerHTML = `
-      <td>合计（营销与运营总预算）</td>
-      <td>覆盖调研 → 策略 → 蓄水 → 推广全链路</td>
-      <td class="num mono">$600,000 (20.0%)</td>
-      <td class="num mono">$1,125,000 (22.5%)</td>
-      <td class="num mono">$2,500,000 (25.0%)</td>
+      <td>营销费用合计</td>
+      <td>覆盖预热蓄水 → 上线转化 → KOL 背书 → 社群与 PR 全营销链路</td>
+      <td class="num mono">$580,500 (19.35%)</td>
+      <td class="num mono">$1,052,500 (21.05%)</td>
+      <td class="num mono">$2,470,000 (24.70%)</td>
     `;
     compareTbody.appendChild(totalTr);
 
